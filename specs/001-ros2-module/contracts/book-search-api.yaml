@@ -1,0 +1,60 @@
+# API Contract: Book Content Search
+
+## /api/search
+
+### POST /api/search
+Search for content within the book
+
+#### Request
+```json
+{
+  "query": "string (required) - Search query text",
+  "section": "string (optional) - Specific section to search in",
+  "limit": "integer (optional) - Max results to return, default 10"
+}
+```
+
+#### Response (200 OK)
+```json
+{
+  "results": [
+    {
+      "id": "string - Content block identifier",
+      "title": "string - Title of the content section",
+      "content": "string - Matching content snippet",
+      "url": "string - URL to full content",
+      "score": "number - Relevance score"
+    }
+  ],
+  "total": "integer - Total number of matches",
+  "query_time_ms": "integer - Time taken for the search"
+}
+```
+
+#### Error Responses
+- 400: Bad Request - Invalid query parameters
+- 500: Internal Server Error - Search service unavailable
+
+## /api/chapter/{id}
+
+### GET /api/chapter/{id}
+Retrieve a specific chapter's content
+
+#### Path Parameters
+- id: string - Unique identifier for the chapter
+
+#### Response (200 OK)
+```json
+{
+  "id": "string - Chapter identifier",
+  "title": "string - Chapter title",
+  "content": "string - Chapter content in markdown format",
+  "learning_objectives": ["string - List of learning objectives"],
+  "word_count": "integer - Approximate word count",
+  "estimated_reading_time": "integer - Reading time in minutes"
+}
+```
+
+#### Error Responses
+- 404: Not Found - Chapter does not exist
+- 500: Internal Server Error - Content service unavailable

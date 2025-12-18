@@ -196,6 +196,17 @@ If ALL true, suggest:
 
 Wait for consent; never auto-create ADRs. Group related decisions (stacks, authentication, deployment) into one ADR when appropriate.
 
+## Active Technologies
+
+- Docusaurus framework (001-ros2-module)
+- Markdown/MDX for documentation (001-ros2-module)
+- ROS 2 ecosystem (rclpy, URDF) (001-ros2-module)
+
+## Recent Changes
+
+- 001-ros2-module: Added Docusaurus framework + Markdown/MDX for documentation
+- 001-ros2-module: Added ROS 2 ecosystem (rclpy, URDF)
+
 ## Basic Project Structure
 
 - `.specify/memory/constitution.md` — Project principles
@@ -208,3 +219,5 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+**Last updated**: 2025-12-17
